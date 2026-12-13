@@ -18,7 +18,15 @@ export async function getCurrentProfile() {
     .select("id, full_name, avatar_url, role, requested_role, approval_status")
     .eq("id", user.id)
     .maybeSingle();
-  if (error) throw new Error("Could not load the signed-in account profile.");
+  if (error) {
+    console.error("[auth] Could not load the signed-in account profile from Supabase.", {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
+    throw new Error("Could not load the signed-in account profile.", { cause: error });
+  }
   if (!data) return null;
   const role = roleSchema.safeParse(data.role);
   return { ...data, role: role.success ? role.data : null, user };

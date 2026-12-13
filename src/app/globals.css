@@ -8,10 +8,16 @@
   color-scheme: light;
   --brand: #a8e6a3;
   --brand-accent: #c9ef78;
-  --brand-strong: #487d39;
+  --brand-strong: #3f6b34;
   --field: #ffffff;
-  --section-contrast: #f6f8f4;
+  --section-contrast: #f4f7f2;
   --section-contrast-text: #171b16;
+  --section-muted: #536052;
+  --section-border: #dce4d9;
+  --section-surface: #ffffff;
+  --section-surface-muted: #f1f5ef;
+  --accent-soft: #eaf4e6;
+  --accent-foreground: #315a2a;
   --font-sans: Arial, Helvetica, sans-serif;
   font-family: Arial, Helvetica, sans-serif;
   --background: oklch(1 0 0);
@@ -106,6 +112,12 @@ body {
   --field: #171a17;
   --section-contrast: #111411;
   --section-contrast-text: #f7faf5;
+  --section-muted: #aab3a8;
+  --section-border: #303630;
+  --section-surface: #151815;
+  --section-surface-muted: #1d231d;
+  --accent-soft: #243121;
+  --accent-foreground: #c9ef78;
   --background: #090b09;
   --foreground: oklch(0.985 0 0);
   --card: #151815;
@@ -141,12 +153,19 @@ body {
 
 html, body { transition: background-color .2s ease, color .2s ease; }
 .auth-shell { background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 55%), var(--background); }
-.dark main section { background-color: var(--background); color: var(--foreground); }
-.dark main section[class*="section-contrast"] { background-color: var(--section-contrast); }
-.dark main section [class*="bg-white"], .dark main section [class*="bg-slate-50"] { background-color: var(--card); }
-.dark main section [class*="text-slate-950"], .dark main section [class*="text-slate-900"], .dark main section [class*="text-slate-800"], .dark main section [class*="text-slate-700"] { color: #e8eee6; }
-.dark main section [class*="text-slate-600"], .dark main section [class*="text-slate-500"] { color: #aab3a8; }
-.dark main section [class*="border-slate-200"], .dark main section [class*="border-slate-100"] { border-color: #303630; }
+
+@keyframes preview-cursor-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes preview-selection-in {
+  from { opacity: .5; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 
 @layer base {
   * {

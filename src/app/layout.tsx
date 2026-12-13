@@ -9,7 +9,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   title: {
     default: "Bugtrack",
-    template: "%s | Bugtrack",
+    template: "Bugtrack",
   },
   description: "An AI-powered software development and bug tracking platform.",
 };
@@ -22,9 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
       <head>
-        <Script id="theme-initializer" strategy="beforeInteractive">
-          {`try{const t=localStorage.getItem('bugtrack-theme');if(t==='dark')document.documentElement.classList.add('dark')}catch{}`}
-        </Script>
+        <Script id="theme-initializer" src="/theme-initializer.js" strategy="beforeInteractive" />
       </head>
       <body>{children}</body>
     </html>

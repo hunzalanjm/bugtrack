@@ -55,7 +55,15 @@ export async function GET(request: NextRequest) {
       .select("role, approval_status")
       .eq("id", data.claims.sub)
       .maybeSingle();
-    if (profileError) return responseFor("/login?error=callback");
+    if (profileError) {
+      console.error("[auth] Could not load profile after Auth callback.", {
+        code: profileError.code,
+        message: profileError.message,
+        details: profileError.details,
+        hint: profileError.hint,
+      });
+      return responseFor("/login?error=callback");
+    }
     const role = roleSchema.safeParse(profile?.role);
     return finish(role.success && profile?.approval_status === "approved" ? roleHome[role.data] : "/account-pending");
   } catch {

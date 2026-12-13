@@ -31,6 +31,12 @@ export async function signIn(email: string, password: string) {
     .eq("id", userId)
     .maybeSingle();
   if (profileError) {
+    console.error("[auth] Could not load profile after password sign-in.", {
+      code: profileError.code,
+      message: profileError.message,
+      details: profileError.details,
+      hint: profileError.hint,
+    });
     await supabase.auth.signOut();
     return { error: "We could not load your account access. Please try again shortly." };
   }

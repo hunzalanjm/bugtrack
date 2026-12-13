@@ -8,6 +8,7 @@ import { TestingWorkspace } from "./testing-workspace/testing-workspace";
 import { Benefits } from "./benefits/benefits";
 import { Cta } from "./cta/cta";
 import { Footer } from "./footer/footer";
+import { ApprovalNotice } from "./approval-notice";
 
 export function LandingPage() {
   return (
@@ -15,6 +16,7 @@ export function LandingPage() {
       <Navbar />
       <main>
         <Hero />
+        <ApprovalNotice />
         <About />
         <Features />
         <HowItWorks />
